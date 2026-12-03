@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b14">
+  <title>ECHO — Intelligent Assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">E</div>
+        <div>
+          <h1>ECHO</h1>
+          <small>Intelligence, connected.</small>
+        </div>
+      </div>
+      <span class="status"><i></i> SYSTEM ONLINE</span>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="scanner">◉ Scanner</button>
+      <button class="tab" data-tab="assistant">✧ Assistant</button>
+      <button class="tab" data-tab="settings">⚙ Settings</button>
+    </nav>
+
+    <main>
+      <section id="scanner" class="page active">
+        <div class="heading">
+          <p class="eyebrow">COMPUTER VISION</p>
+          <h2>Object Scanner</h2>
+          <p>Capture or upload an image to explore what's in it.</p>
+        </div>
+
+        <div class="panel">
+          <div class="upload-area">
+            <input id="imageInput" type="file" accept="image/*" capture="environment">
+            <div id="emptyState">
+              <div class="big-symbol">◎</div>
+              <h3>Choose an image</h3>
+              <p>Use your camera or select a picture.</p>
+              <label for="imageInput" class="primary-button">Open camera / gallery</label>
+            </div>
+            <canvas id="previewCanvas" hidden></canvas>
+          </div>
+
+          <div class="actions">
+            <button id="detectBtn" class="primary-button" disabled>Detect objects</button>
+            <button id="analyzeBtn" class="secondary-button" disabled>Ask ECHO about image</button>
+          </div>
+          <p id="scanStatus" class="muted">The object detection model loads when needed.</p>
+        </div>
+
+        <div id="detections" class="results"></div>
+        <div id="imageAnswer" class="answer-card" hidden></div>
+      </section>
+
+      <section id="assistant" class="page">
+        <div class="heading">
+          <p class="eyebrow">AI CONVERSATION</p>
+          <h2>Ask ECHO</h2>
+          <p>Ask questions, learn concepts and explore ideas.</p>
+        </div>
+
+        <div class="panel chat-panel">
+          <div id="chatMessages" class="messages">
+            <div class="message echo-message">
+              <strong>ECHO</strong>
+              <p>Hello! I'm ECHO. What would you like to explore?</p>
+            </div>
+          </div>
+          <div class="chat-controls">
+            <textarea id="chatInput" rows="2" maxlength="3000"
+              placeholder="Ask ECHO something..."></textarea>
+            <div class="chat-buttons">
+              <button id="voiceBtn" class="secondary-button">🎙 Speak</button>
+              <button id="sendBtn" class="primary-button">Send ↗</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings" class="page">
+        <div class="heading">
+          <p class="eyebrow">PREFERENCES</p>
+          <h2>Settings</h2>
+          <p>Adjust how ECHO communicates.</p>
+        </div>
+        <div class="panel settings-panel">
+          <label for="language">Assistant language</label>
+          <select id="language">
+            <option value="English">English</option>
+            <option value="Nepali">Nepali</option>
+            <option value="Hindi">Hindi</option>
+          </select>
+
+          <label for="voiceOutput">Voice responses</label>
+          <select id="voiceOutput">
+            <option value="on">Enabled</option>
+            <option value="off">Disabled</option>
+          </select>
+
+          <p class="muted">
+            AI chat and image analysis require an internet connection and a
+            configured backend. The basic app interface can load offline.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer> ECHO • An intelligent platform for everyone </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
